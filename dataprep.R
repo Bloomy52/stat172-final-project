@@ -10,6 +10,8 @@
 # AI or Agent in the name, could inadvertently be a response variable that 
 # would then predict AISelect which would be bad for the model as there would 
 # be a response predicting a response. 
+# Variables like Country and Gender were removed due to issues with variable 
+# separation.
 
 
 survey <- survey |> 
@@ -43,18 +45,19 @@ survey <- survey |>
     "ContextProblems", "LanguagesAdmired", "KnowMgmtAdmired",
     "LearnCodeHow", "CommunityGap", "TechDropDown", "DevIDEHaveWorkedWith",
     "DevIDEWantToWorkWith", "DevIDEAdmired", "CodeTestHaveWorkedWith", 
-    "CodeTestWantToWorkWith", "CodeTestAdmired", "Currency", "Compensation" 
+    "CodeTestWantToWorkWith", "CodeTestAdmired", "Currency", "Compensation",
+    "Country", "Gender", "ConvertedCompYearly", "JobSat"
   )) |> 
   drop_na("AISelect") |> 
   mutate(AISelect = ifelse(AISelect == "I don’t use AI tools", "No", "Yes"),
-         AISelect = as.factor(AISelect),
          # Codex helped come up with this code for looping to remove NAs from
          # non-numeric columns and set them to "Unanswered"
          across(where(~ is.character(.x) || is.factor(.x)),~ {
            x <- as.character(.x)
            x[is.na(x) | trimws(x) == ""] <- "Unanswered"
            x
-         })) 
+         }),
+         AISelect = as.factor(AISelect))
 
 
 # Impute the median for YearsCode and WorkExp
@@ -66,7 +69,7 @@ survey$WorkExp[is.na(survey$WorkExp)] <-
 
 # I chose to remove the columns above because they has AI in them or something
 # that could be used to influence AI. As noted above, I only used Claude to 
-# choose the variables that didn't include AI or Agent in the name because
+# advise me on the variables that didn't include AI or Agent in the name because
 # AI and Agents go together and could have been used as a response variable
 # to whether AI was used or not. Some of these other columns had issues that
 # could have skewed the data in a negative way because of how they were 
@@ -140,6 +143,8 @@ for (column in multi_select_cols) {
   # Remove the original column after splitting it
   survey_clean[[column]] <- NULL
 }
+
+names(survey_clean) <- make.names(names(survey_clean), unique = TRUE)
 
 # The code above helps because some of the answers were multi-select
 # and that causes an issue because developers could have selected options
