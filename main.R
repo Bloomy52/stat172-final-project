@@ -13,6 +13,7 @@ library(rpart.plot)
 library(pROC)
 library(randomForest)
 library(tidymodels)
+library(ranger)
 
 # Load Data
 survey <- read.csv("data/survey_results_public.csv", 
@@ -20,6 +21,8 @@ survey <- read.csv("data/survey_results_public.csv",
 
 # Source the dataprep file
 source("dataprep.R", local = TRUE)
+
+source("predictive.R", local = TRUE)
 
 
 
