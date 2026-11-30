@@ -28,7 +28,7 @@ parallel::detectCores(logical = TRUE)
 # Create a random forest
 myforest <- ranger(AISelect ~ . ,
                    data = train.df, #TRAINING DATA
-                   num.trees = 1000, #fit B=1000 classification trees 
+                   num.trees = 500, #fit B=500 classification trees 
                    mtry = 29,
                    importance = "permutation", #can help us identify important
                                                # predictors
@@ -42,4 +42,60 @@ myforest <- ranger(AISelect ~ . ,
 
 # print the forest
 myforest
+
+rf_model <- rand_forest(mtry=tune(),
+                        trees = 500) |> 
+  set_mode("classification") |>
+  set_engine("ranger", num.threads = 8)
+
+rf_rec <- recipe(AISelect ~ ., data = train.df)
+
+rf_wf <- workflow() |> 
+  add_model(rf_model) |> 
+  add_recipe(rf_rec)
+
+set.seed(1677859459)
+folds <- vfold_cv(train.df, v = 5)
+
+rf_tuned <- tune_grid(
+  rf_wf, #workflow from step 3
+  resamples = folds, #our cross validation folds
+  grid = tibble(mtry = c(29, 14, 58, 7, 4)), # start with 29
+  metrics = metric_set(roc_auc)  
+)
+
+rf_results <- rf_tuned |> collect_metrics()
+
+View(rf_results)
+
+best_params <- select_best(rf_tuned, metric = "roc_auc")
+best_params
+# for me, the best result was mtry = 29 at an AUC of 0.8047967. 
+# Though, mtry = 14 was a very close second at 0.8047443.
+# This could be in a margin-of-error, so I also added 7 to the
+# list of mtry values to test. After running that test, 7 had the best AUC 
+# parameter at 0.8054826 so I added in 4 to see if it made a difference, 
+# but it did not.
+# In the end, the maximum AUC was 0.8054826 found at an mtry of 7.
+
+# Create the final forest
+final_forest <- ranger(AISelect ~ .,
+                       data = train.df,
+                       num.trees = 500,
+                       mtry = best_params |> pull(mtry),
+                       importance = "permutation",
+                       probability = TRUE,
+                       num.threads = 8)
+
+final_forest
+
+
+
+
+
+
+
+
+
+
 
