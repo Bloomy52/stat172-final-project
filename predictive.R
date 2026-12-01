@@ -11,86 +11,30 @@ set.seed(20020916)
 # we're putting 70% into training (and the remaining 30% into test)
 train.idx <- sample(x = 1:nrow(survey_clean), size = 0.7*nrow(survey_clean))
 train.df <- survey_clean[train.idx,]
-# remove ResponseId since it is useless
-train.df <- subset(train.df, select = -c(ResponseId))
+# remove ResponseId (and ai_bin) since it is useless
+train_glm.df <- subset(train.df, select = -c(ResponseId, AISelect)) # GLM Use
+train.df <- subset(train.df, select = -c(ResponseId, ai_bin))
+
 test.df <- survey_clean[-train.idx,]
-test.df <- subset(test.df, select = -c(ResponseId))
+test_glm.df <- subset(test.df, select = -c(ResponseId, AISelect)) # GLM Use
+test.df <- subset(test.df, select = -c(ResponseId, ai_bin))
 
-# NOTE:
-# Before creating the random forest, check to see how many cores you have
-# available on your device. In general, you should take the number of cores
-# you have on your device and then divide that by two to get the number of
-# threads that you can use in ranger. 
-# For Example: my device has 15 cores, so I used 8 threads.
-parallel::detectCores(logical = TRUE)
+# Run the Random Tree Code
+source("tree.R", local = TRUE)
 
+# Run the Random Forest Code
+source("forest.R", local = TRUE)
 
-# Create a random forest
-myforest <- ranger(AISelect ~ . ,
-                   data = train.df, #TRAINING DATA
-                   num.trees = 500, #fit B=500 classification trees 
-                   mtry = 29,
-                   importance = "permutation", #can help us identify important
-                                               # predictors
-                   probability = TRUE, # gives us probability forest
-                   num.threads = 8 
-)
-# originally, the randomForests package was VERY SLOW, so I switched to
-# ranger to make it faster. You can find the testing script and its 
-# instructions/documentation in `tests/rf_time_test.R`
-# When selecting the number of threads
+# Run Variable Importance GLM Code
+source("varImpGLM.R", local = TRUE)
 
-# print the forest
-myforest
+# Run Penalized Regression Code
+source("lasso-ridge.R", local = TRUE)
 
-rf_model <- rand_forest(mtry=tune(),
-                        trees = 500) |> 
-  set_mode("classification") |>
-  set_engine("ranger", num.threads = 8)
-
-rf_rec <- recipe(AISelect ~ ., data = train.df)
-
-rf_wf <- workflow() |> 
-  add_model(rf_model) |> 
-  add_recipe(rf_rec)
-
-set.seed(1677859459)
-folds <- vfold_cv(train.df, v = 5)
-
-rf_tuned <- tune_grid(
-  rf_wf, #workflow from step 3
-  resamples = folds, #our cross validation folds
-  grid = tibble(mtry = c(29, 14, 58, 7, 4)), # start with 29
-  metrics = metric_set(roc_auc)  
-)
-
-rf_results <- rf_tuned |> collect_metrics()
-
-View(rf_results)
-
-best_params <- select_best(rf_tuned, metric = "roc_auc")
-best_params
-# for me, the best result was mtry = 29 at an AUC of 0.8047967. 
-# Though, mtry = 14 was a very close second at 0.8047443.
-# This could be in a margin-of-error, so I also added 7 to the
-# list of mtry values to test. After running that test, 7 had the best AUC 
-# parameter at 0.8054826 so I added in 4 to see if it made a difference, 
-# but it did not.
-# In the end, the maximum AUC was 0.8054826 found at an mtry of 7.
-
-# Create the final forest
-final_forest <- ranger(AISelect ~ .,
-                       data = train.df,
-                       num.trees = 500,
-                       mtry = best_params |> pull(mtry),
-                       importance = "permutation",
-                       probability = TRUE,
-                       num.threads = 8)
-
-final_forest
-
-
-
+# Combine ROC curve
+roc_data <- rbind(mle_data, lasso_data, ridge_data, tree_data, forest_data)
+plot_combined_roc(roc_data, title = "ROC Curve and AUC Comparison by Model", 
+                  theme_538())
 
 
 
