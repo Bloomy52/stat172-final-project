@@ -46,7 +46,21 @@ survey <- survey |>
     "LearnCodeHow", "CommunityGap", "TechDropDown", "DevIDEHaveWorkedWith",
     "DevIDEWantToWorkWith", "DevIDEAdmired", "CodeTestHaveWorkedWith", 
     "CodeTestWantToWorkWith", "CodeTestAdmired", "Currency", "Compensation",
-    "Country", "Gender", "ConvertedCompYearly", "JobSat"
+    "Country", "Gender", "ConvertedCompYearly", "JobSat", "JobSatComplacent",
+    "KnowledgeAcc_1", "KnowledgeAcc_2", "KnowledgeAcc_3","KnowledgeAcc_4", 
+    "KnowledgeAcc_5", "KnowledgeAcc_6", "KnowledgeAcc_7", "KnowledgeAcc_8", 
+    "KnowledgeAcc_9", "KnowledgeAcc_10", "KnowledgeAcc_11", "KnowledgeAcc_12",
+    "KnowledgeAcc_13", "KnowledgeAcc_14", "KnowledgeAcc_15", "KnowledgeTime_1", 
+    "KnowledgeTime_2", "KnowledgeTime_3", "KnowledgeTime_4", "KnowledgeTime_5",
+    "KnowledgeTime_6", "KnowledgeTime_7", "KnowledgeTime_8", "KnowledgeTime_9",
+    "KnowledgeTime_10", "KnowledgeTime_11", "KnowledgeTime_12", 
+    "KnowledgeTime_13", "KnowledgeTime_14", "KnowledgeTime_15", 
+    "KnowledgeSource_1", "KnowledgeSource_2", "KnowledgeSource_3",
+    "KnowledgeSource_4", "KnowledgeSource_5", "KnowledgeSource_6",
+    "KnowledgeSource_7", "KnowledgeSource_8", "KnowledgeSource_9",
+    "KnowledgeSource_10", "KnowledgeSource_11", "KnowledgeSource_12",
+    "KnowledgeSource_13", "KnowledgeSource_14", "KnowledgeSource_15",
+    "PurchasePower"
   )) |> 
   drop_na("AISelect") |> 
   mutate(AISelect = ifelse(AISelect == "I don’t use AI tools", "No", "Yes"),
@@ -57,7 +71,8 @@ survey <- survey |>
            x[is.na(x) | trimws(x) == ""] <- "Unanswered"
            x
          }),
-         AISelect = as.factor(AISelect))
+         AISelect = as.factor(AISelect),
+         ai_bin = ifelse(AISelect == "Yes", 1, 0)) #binary-ize AISelect
 
 
 # Impute the median for YearsCode and WorkExp
@@ -102,7 +117,7 @@ survey$WorkExp[is.na(survey$WorkExp)] <-
 # columns. 
 
 multi_select_cols <- c(
-  "EmploymentAddl", "RoleFunctions", "PurchasePower",
+  "EmploymentAddl", "RoleFunctions",
   "LanguagesHaveWorkedWith", "LanguagesWantToWorkWith",
   "DatabasesHaveWorkedWith", "DatabasesWantToWorkWith", "DatabasesAdmired",
   "CloudPlatHaveWorkedWith", "CloudPlatWantToWorkWith", "CloudPlatAdmired",
