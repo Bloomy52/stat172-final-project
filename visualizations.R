@@ -19,14 +19,16 @@ my_palette <- c("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00",
                 "#56B4E9", "#F0E442")   
 
 # Let's make a variable importance plot that looks nice.
-varImpBar <- function(varImpDF, n = 12) {
+varImpBar <- function(varImpDF, n = 12, title = NULL, theme = theme_minimal()) 
+  {
   varImpDF$Variable <- rownames(varImpDF)
   varImpDF$Importance <- varImpDF[[1L]]
   varImpDF <- head(varImpDF[order(varImpDF$Importance, decreasing = TRUE),], n)
   
   ggplot(varImpDF, aes(x = Importance, y = reorder(Variable, Importance))) +
     geom_col() +
-    labs(x = "Importance", y = "Variable Name")
+    labs(title = title, x = "Importance", y = "Variable Name") +
+    theme
 }
 
 # Create descripotive plots that use the response variable: 
