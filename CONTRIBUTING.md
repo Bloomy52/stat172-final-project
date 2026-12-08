@@ -19,7 +19,7 @@ devcheck linux
 ```
 **Windows Users**: (you need to run this from the Developer Command Prompt for Visual Studio or else it will fail)
 ```bat
-devcheck win
+devcheck win32
 ```
 
 To compile the code for macOS and Linux, open a terminal in this directory and then run the following command:

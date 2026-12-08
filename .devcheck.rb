@@ -4,7 +4,7 @@ id "stat172final"
 command "git"
 file "rand.c"
 
-environment "win" do
+environment "win32" do
   command "cl"
 end
 
