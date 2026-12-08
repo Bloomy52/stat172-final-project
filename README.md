@@ -41,7 +41,7 @@ renv::restore()
 ├── tree.R                  # Fits and evaluates the decision tree
 ├── forest.R                # Tunes and evaluates the ranger random forest
 ├── ranger_imp_plot.R       # Helper for random forest variable importance
-├── varImpGLM.R             # GLM using the Variable Importance Plot
+├── varImpGLM.R             # Creates importance plot and models based on importance
 ├── descriptive.R           # Interprets the GLM and creates descriptive plots
 ├── visualizations.R        # Shared plotting functions
 ├── tests/
