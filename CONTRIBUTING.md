@@ -1,0 +1,47 @@
+I guess you found that qrand.c file and it led you here. So I guess it is my due dilligence to explain that file. So there is a fun little easter egg that relates to a game that I played a lot. We have come to know it as Animal Crossing. Pay attention to the random seed values and you might understand one of the references. The second referemce will make sense after running this file. 
+
+Anyways, here is how you run the code.\
+Note that you need a C compiler installed on your machine. If you are on Windows, I would recommend using MSVC (you can get it by installing Visual Studio). If you are on Linux, you can use GCC. If you are on macOS, you can use Clang.
+
+To compile the code for macOS and Linux, open a terminal in this directory and then run the following command:
+```bash
+cc qrand.c -o qrand
+```
+This will create an executable file called `qrand`. You can then run the executable by typing
+```bash
+./qrand
+```
+
+For Windows, compile the code using this command from the developer command prompt and `cd` to your directory where the qrand.c file is located:
+```bat
+cl qrand.c
+```
+
+and then run the executable by typing
+```bat
+qrand.exe
+```
+
+About those special values. At one point in the codebase, you will see a seed which uses the following value: $20020916$. This is a reference to the date that Animal Crossing was released in North America. The other reference is a bit more subtle, but it is related to the random number generation in the game. If you run the code using that seed, you will see what I mean.
+
+Going onto how this works. The code uses a linear congruential generator (LCG) to generate random numbers. Because I don't want to explain how an LCG works, I will just say that it is a simple way to generate random numbers. 
+Specifically, Animal Crossing's random numbers come from one unsigned 32-bit integer that gets multiplied by 1664525 and added to 1013904223 on every call, wrapping around when it overflows. It's fast and repeatable: the same seed always gives the same sequence. 
+I know some developers shudder when they see the word "overflow" and "unsigned integer" in the same sentence, but in this case, it behaves correctly by wrapping around. 
+
+Anyways, I hoped you enjoyed this little easter egg.
+
+***
+
+Oh, and I almost forgot to mention the Key Findings for this whole project.
+
+1. Of the 17,464 survey respondents who answered the AI-use question,
+   83.4% reported using AI tools or agents at work.
+
+2. Lasso had the highest test AUC in the saved run (0.833), with ridge
+   close behind (0.830). The decision tree finished last (0.620).
+
+3. Respondents who said leadership activity or organizational changes
+   made their work easier had about one-fifth the estimated odds of
+   reporting AI use compared with those who cited access to the right
+   tools or platforms, holding the other model predictors fixed
+   (adjusted odds ratio 0.20, approximate 95% CI 0.13–0.33).
