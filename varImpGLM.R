@@ -14,7 +14,8 @@ source("ranger_imp_plot.R", local = TRUE)
 vi <- as.data.frame(rangerImpPlot(final_forest))
 
 # This is kind of a boring plot. Let's make one that looks nice.
-varImpBar(vi)
+varImpBar(vi, title = "Variable Importance Plot via Permutation Importance",
+          theme = theme_538())
 
 # Looking at the Variable Importance Plot from the Random Forest,
 # we see the 12 most important variables. From this, we will 
