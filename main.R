@@ -11,11 +11,12 @@ library(tidyverse)
 library(rpart)
 library(rpart.plot)
 library(pROC)
-library(randomForest)
 library(tidymodels)
 library(ranger)
 library(glmnet)
 library(ggthemes)
+library(ggeffects)
+library(forcats)
 source("visualizations.R", local = TRUE) # load in visualizations
 
 # Load Data
@@ -27,7 +28,8 @@ source("dataprep.R", local = TRUE)
 
 source("predictive.R", local = TRUE)
 
-
+# Create the GLM Model using the Variable Importance Plot
+source("varImpGLM.R", local = TRUE)
 
 
 
