@@ -60,6 +60,32 @@ plot_ai_dot(m7, "CommPlatHaveWorkedWith_Stack.Exchange",
 oddsRatioPlot(m7, "JobEase", 
               title = "Odds Ratio and 95% Confidence Interval for Job Ease")
 
+# On this odds ratio plot, we see that having the right tools or platforms 
+# at your job, makes quite the significant impact on your odds of using 
+# AI at work. 
+# The next one (that isn't other) is Leadership activity or organizational
+# changes, and that has an odds ratio of about 0.2. That means that the odds
+# of someone using AI when they selected leadership activity or organizational
+# change they were five times less likely to use AI in their workplace than
+# those who said that having access to the right tools or platforms made their
+# job easier over the past six months.
+
 oddsRatioPlot(m7, "ICorPM",
-              title = "Odds Ratio and 95% Confidence Interval for IC or PM")
+              title = "Odds Ratio and 95% Confidence Interval for 
+Individual Contributors or People Managers")
+
+# Looking at this plot, we see that compared to developers who are both
+# people managers and individual contributors, we see that if you are a
+# people manager, you are about 1.31 times more likely to use AI at work than
+# someone who is both a people manager and individual contributor.
+# Interestingly, those who are individual contributors are 1.61 times
+# less likely to use AI at work compared to those who are both an
+# individual contributor and a people manager.
+
+oddsRatioPlot(m7, "Employment",
+              title = "Odds Ratio and 95% Confidence Interval for Employment")
+
+# Looking at the employment variable, we see that compared to developers who
+# are employed, the odds of a student using AI in their work is about 1.47
+# times less likely to use AI than someone who is employed. 
 
