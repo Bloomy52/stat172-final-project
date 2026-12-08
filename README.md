@@ -1,8 +1,18 @@
 # STAT 172 Final Project
 This is my final project for STAT 172. 
 
+## My Research Question:
+Can a developer be classified as someone who uses AI in the workplace based on their responses to the 2026 Stack Overflow Developer Survey?
+
 ## Dataset Choice
 For this project, I chose to analyze the 2026 Stack Overflow Developer Survey dataset. You can find the original dataset archive [here](https://github.com/StackExchange/Survey/tree/main/packages/archive/2026). I will specifically be focusing on whether the developer said that they use AI in their work or not.
+
+## Why?
+I am a software developer who is well versed in the world of AI. In fact, I have used AI to code for me when I don't want to code something myself. A good example of that is [Nitro Sound Studio](https://www.github.com/Bloomy52/Nitro-Sound-Studio). I didn't want to code in C++ so I had Claude and Codex do it for me. 
+
+Back to this, I naturally wanted to do something with software development, and I came across the 2026 Stack Overflow Developer Survey dataset. I was peruzing through the dataset and I came across the column `AISelect`. This column asks users whether (and how) they use AI in their work and I thought that would make a good project.
+
+And now we have this wonderful mess of a repo :). Why does it look like this? Because I did all of this before thinking about organization. Check out another messy repo of mine [here](https://www.github.com/Bloomy52/ai-data-summarizer)!
 
 ## Before You Begin
 Before you can run this project, you will need the following:
@@ -11,12 +21,39 @@ Before you can run this project, you will need the following:
 * RStudio (optional, but recommended)
 * Stack Overflow Developer Survey 2026 dataset (The file name is `survey_results_public.csv`)
 
+> [!NOTE]
+> You will need to download the dataset from the link in the Dataset Choice section. You will then need to create a folder named data/ in the root of this project and place the dataset in that folder. The file path should look like this: `data/survey_results_public.csv`.
+
 ### Packages
 This project uses an `renv` to manage packages to keep them consistent across different machines. When you open R, the environment will check to make sure that you have `renv` installed. If `renv` is not installed, the activation script will install it for you. It will even ask you if you would like to install the packages that are needed for this project if they are not already installed. In the event that it does not prompt you to install the packages, please run the following command in the R console.
 ```R
 renv::restore()
 ```
 
+## Repository Structure
+
+```text
+.
+├── main.R                  # Entry point for data prep and model fitting
+├── dataprep.R              # Cleans the survey data and recodes AISelect
+├── predictive.R            # Splits the data, runs the models, and compares ROC curves
+├── lasso-ridge.R           # Fits standard, lasso, and ridge logistic regression
+├── tree.R                  # Fits and evaluates the decision tree
+├── forest.R                # Tunes and evaluates the ranger random forest
+├── ranger_imp_plot.R       # Helper for random forest variable importance
+├── varImpGLM.R             # GLM using the Variable Importance Plot
+├── descriptive.R           # Interprets the GLM and creates descriptive plots
+├── visualizations.R        # Shared plotting functions
+├── tests/
+│   └── rf_time_test.R      # Random forest timing benchmark
+├── data/                   # Local folder for the raw survey data
+│   └── survey_results_public.csv
+├── renv/                   # Project environment bootstrap and settings
+├── renv.lock               # Recorded R package versions
+├── Final Project.Rproj     # RStudio project file
+├── README.md               # This document you are reading right now :)
+└── LICENSE
+```
 
 
 
