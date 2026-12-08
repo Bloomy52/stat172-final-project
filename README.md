@@ -23,6 +23,7 @@ And now we have this wonderful mess of a repo :). Why does it look like this? Be
 ├── lasso-ridge.R           # Fits standard, lasso, and ridge logistic regression
 ├── tree.R                  # Fits and evaluates the decision tree
 ├── forest.R                # Tunes and evaluates the ranger random forest
+├── findings.R              # Findings (duh)
 ├── ranger_imp_plot.R       # Helper for random forest variable importance
 ├── varImpGLM.R             # Creates importance plot and models based on importance
 ├── descriptive.R           # Interprets the GLM and creates descriptive plots
@@ -35,7 +36,7 @@ And now we have this wonderful mess of a repo :). Why does it look like this? Be
 ├── renv.lock               # Recorded R package versions
 ├── Final Project.Rproj     # RStudio project file
 ├── README.md               # This document you are reading right now :)
-└── LICENSE
+└── LICENSE                 # Who *actually* reads this? 
 ```
 
 ## Before You Begin
@@ -61,6 +62,14 @@ Rscript main.R
 ```
 See? Easy peasy.
 
+## Important Variables
+Did you think I would just tell you the most important variables? Well, I won't. You will have to work for it. You can them somewhere in the codebase. Come back here and tell me when you found them. 
+
+Go on. I'm waiting. 
+
+## Key Findings
+Seriously. You need to find the important variables first. Otherwise it won't make sense.
+
 ## AI Usage
 AI was used for helping with understanding the dataset and for helping with certain visualizations. Any code for said help was noted with an `Assisted-by: ` trailer in the git commit message. 
 
@@ -73,3 +82,5 @@ The data used in this project was published by Stack Overflow under the [Open Da
 **Attribution**: _Stack Overflow Developer Survey_, Stack Exchange Inc.
 
 The survey data used in this project is subject to its original licensing terms, independently of the licensed used for this project's source code. 
+
+Psst. Did you ever find a few random easter eggs in the codebase? I hid some in there. Only some of you will understand what they mean. Hmm. Maybe that random C file actually means something. So if you want to take a look at it, find the random C file in the codebase. There are instructions in the C file for how to run the code.
