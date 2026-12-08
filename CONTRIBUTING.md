@@ -3,6 +3,25 @@ I guess you found that qrand.c file and it led you here. So I guess it is my due
 Anyways, here is how you run the code.\
 Note that you need a C compiler installed on your machine. If you are on Windows, I would recommend using MSVC (you can get it by installing Visual Studio). If you are on Linux, you can use GCC. If you are on macOS, you can use Clang.
 
+But we should probably make sure you have the right dev environment setup. You can check if you are ready by running `devcheck`! `devcheck` is a small Ruby Gem that checks if you have the right tools installed. You can find more information about `devcheck` [here](https://www.github.com/Bloomy52/devcheck). If you don't have `devcheck` installed, you can install it by running the following command in your terminal:
+```bash
+gem install devcheck
+```
+
+Then to check your development environment, run the following command in your terminal:\
+**macOS Users**:
+```bash
+devcheck mac
+```
+**Linux Users**:
+```bash
+devcheck linux
+```
+**Windows Users**: (you need to run this from the Developer Command Prompt for Visual Studio or else it will fail)
+```bat
+devcheck win
+```
+
 To compile the code for macOS and Linux, open a terminal in this directory and then run the following command:
 ```bash
 cc qrand.c -o qrand
