@@ -25,17 +25,25 @@ source("tree.R", local = TRUE)
 # Run the Random Forest Code
 source("forest.R", local = TRUE)
 
-# Run Variable Importance GLM Code
-source("varImpGLM.R", local = TRUE)
-
 # Run Penalized Regression Code
 source("lasso-ridge.R", local = TRUE)
+
 
 # Combine ROC curve
 roc_data <- rbind(mle_data, lasso_data, ridge_data, tree_data, forest_data)
 plot_combined_roc(roc_data, title = "ROC Curve and AUC Comparison by Model", 
                   theme_538())
 
+# When looking at this graph comparing the ROC Curves and AUC values by the 
+# models, we find that the Lasso model has the highest AUC at 0.834.
+# We also see though that our Random Forest AUC and the MLE AUC are neck
+# and neck with each other with an AUC of 0.806 and 0.807, respectively.
+# The Random Tree model has an AUC of 0.622 which is the lowest AUC out of
+# the models we created.
+# For the descriptive model, I am going to base it off of the variable 
+# importance plot which we will use from the Random Forest since that is
+# easiest to create a model with only the most important variables while
+# still predicting things well.
 
 
 
