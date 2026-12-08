@@ -8,7 +8,7 @@
 # does for a ranger object. 
 # This code was created by Claude.
 
-rangerImpPlot <- function(fit, n.var = min(30, length(fit$variable.importance)),
+rangerImpPlot <- function(fit, n.var = min(12, length(fit$variable.importance)),
                           main = deparse(substitute(fit)), ...) {
   imp <- fit$variable.importance
   if (is.null(imp)) stop("Fit the model with importance = 'impurity' or 
