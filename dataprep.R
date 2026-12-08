@@ -70,7 +70,7 @@ survey <- survey |>
            x <- as.character(.x)
            x[is.na(x) | trimws(x) == ""] <- "Unanswered"
            x
-         }),
+         x = as.factor(x)}),
          AISelect = as.factor(AISelect),
          ai_bin = ifelse(AISelect == "Yes", 1, 0)) #binary-ize AISelect
 
@@ -109,6 +109,22 @@ survey$WorkExp[is.na(survey$WorkExp)] <-
 # a relatively low amount of missing values found in the dataset.
 # Other numeric variables had a much larger percentage of missing values
 
+# Let's fix some column answers
+# OrgSize is a prime candidate.
+survey$OrgSize <- fct_recode(survey$OrgSize,
+  "Just me" = "Just me - I am a freelancer, sole proprietor, etc.",
+  "<20"     = "Less than 20 employees",
+  "20-99"   = "20 to 99 employees",
+  "100-499" = "100 to 499 employees",
+  "500-999" = "500 to 999 employees",
+  "1k-4,999" = "1,000 to 4,999 employees",
+  "5k-9,999" = "5,000 to 9,999 employees",
+  "10k+"    = "10,000 or more employees",
+  "Unknown" = "I don\u2019t know",
+  "Unknown" = "Unanswered")
+
+# I combined Unanswered and I Don't Know because they are both unknown
+# values and they will make working with that data much easier. 
 
 
 # Split Multi-Select Columns into their own respective columns to allow for
@@ -150,8 +166,10 @@ for (column in multi_select_cols) {
     new_column <- paste(column, choice, sep = "_")
     
     # Record 1 if selected and 0 if not selected
-    survey_clean[[new_column]] <- sapply(
-      answers, function(x) as.integer(choice %in% x)
+    survey_clean[[new_column]] <- factor(
+      ifelse(vapply(answers, function(x) choice %in% x, logical(1)),
+             "Yes", "No"),
+      levels = c("No", "Yes")
     )
   }
   
