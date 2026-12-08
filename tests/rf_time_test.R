@@ -4,15 +4,17 @@
 # Copyright (c) 2026 Louie Bloomberg
 # SPDX-License-Identifier: GPL-3.0-only
 
+library(randomForest)
+
 # Most of this file was written by Codex to show the difference between 
 # using the randomForests package and using the ranger package for 
 # creating random forests. I wrote the comments/documentation and
 # touched it up to make it look nicer and to actually benchmark
 # what the workflow would look like.
 
-# We decided to do the measurements with 100 trees with an mtry value of 29
-# so things don't take too long to do the calculations and such :).
-# You can change the values according to your specifcations
+# I decided to do the measurements with 100 trees with an mtry value of 28
+# so things don't take too long to do the calculations and such :). 
+# You can change the values according to your specifications
 
 # Ranger's num.threads value was set to 8. You may need to change this
 # based on the number of threads your CPU has. You can find out how many
@@ -25,7 +27,7 @@ parallel::detectCores(logical = TRUE)
 # You need to have already run the test/train split code in predictive.R
 # for this test to work.
 trees = 100L
-mtry_value = 29L
+mtry_value = 28L
 numThreads = 8
 
 
