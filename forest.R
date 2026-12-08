@@ -36,7 +36,7 @@ myforest
 rf_model <- rand_forest(mtry=tune(),
                         trees = 500) |> 
   set_mode("classification") |>
-  set_engine("ranger", num.threads = 12)
+  set_engine("ranger", num.threads = 8)
 
 rf_rec <- recipe(AISelect ~ ., data = train.df)
 
@@ -50,7 +50,7 @@ folds <- vfold_cv(train.df, v = 5)
 rf_tuned <- tune_grid(
   rf_wf, #workflow from step 3
   resamples = folds, #our cross validation folds
-  grid = tibble(mtry = c(28, 14, 56, 7, 4)), # start with 28
+  grid = tibble(mtry = c(28, 14, 56)), # start with 28
   metrics = metric_set(roc_auc)  
 )
 
@@ -60,11 +60,11 @@ View(rf_results)
 
 best_params <- select_best(rf_tuned, metric = "roc_auc")
 best_params
-# for me, the best result was mtry = 28 at an AUC of 0.8058564 
-# Though, mtry = 14 was a very close second at 0.8053788.
-# Since this was in a margin of error, I added in 7. 7 then became the
-# best mtry with an AUC value of 0.8064070. So I added in 4.
-# 7 still had the highest AUC value at 0.8064070.
+# for me, the best result was mtry = 28 at an AUC of 0.8051160 
+# Though, mtry = 14 and mtry = 56 were very close behind 
+# at 0.8043924 and 0.8044595, respectively.
+# But since mtry = 28 has the highest AUC, we will be using
+# an mtry of 28
 
 # Create the final forest
 final_forest <- ranger(AISelect ~ .,
@@ -88,12 +88,12 @@ rocCurveForest <- roc(response = test.df$AISelect, #first give it the truth
 
 plot(rocCurveForest, print.thres=TRUE, print.auc=TRUE,
      main = "ROC Curve of Random Forest Model")
-# So if we set pi* to be 0.817, we can achieve a specificity of 0.753,
-# and a sensitivity of 0.724. 
-# That is, we will predict a user to not use AI 75.3% of the time when they
-# do not use AI. Also, we will predict a user to use AI 72.4% of the time
+# So if we set pi* to be 0.829, we can achieve a specificity of 0.798,
+# and a sensitivity of 0.688. 
+# That is, we will predict a user to not use AI 79.8% of the time when they
+# do not use AI. Also, we will predict a user to use AI 68.8% of the time
 # when they actually use AI.
-# The area under the curve is 0.805.
+# The area under the curve is 0.806.
 
 # make data frame of Random Tree
 forest_data <- data.frame(
@@ -111,11 +111,5 @@ pi_star
 #going to use that pi_star cutoff to create the predictions
 test.df$forest_pred <- as.factor(ifelse(pi_hat_rf >= pi_star, "Yes", "No"))
 
-
-# Now let's make the Variable Importance Plot to help interpret
-# the random forest.
-# Because we used ranger instead of randomForest, we need to replicate
-# what the varImpPlot command does. You can find that code in the 
-# ranger_imp_plot.R file. 
-source("ranger_imp_plot.R", local = TRUE)
-rangerImpPlot(final_forest)
+# We are going to make a variable importance plot in the 
+# varImpGLM.R file.
