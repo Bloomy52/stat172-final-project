@@ -88,12 +88,12 @@ lasso_data <- data.frame(
   Model = "Lasso",
   Specificity = lasso_rocCurve$specificities,
   Sensitivity = lasso_rocCurve$sensitivities,
-  AUC = lasso_rocCurve$auc |> as.numeric
+  AUC = as.numeric(lasso_rocCurve$auc)
 )
 #make data frame of ridge ROC info
 ridge_data <- data.frame(
   Model = "Ridge",
   Specificity = ridge_rocCurve$specificities,
   Sensitivity = ridge_rocCurve$sensitivities,
-  AUC = ridge_rocCurve$auc |> as.numeric
+  AUC = as.numeric(ridge_rocCurve$auc)
 )
