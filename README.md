@@ -14,27 +14,10 @@ Back to this, I naturally wanted to do something with software development, and 
 
 And now we have this wonderful mess of a repo :). Why does it look like this? Because I did all of this before thinking about organization. Check out another messy repo of mine [here](https://www.github.com/Bloomy52/ai-data-summarizer)!
 
-## Before You Begin
-Before you can run this project, you will need the following:
-* R version 4.3.1 or later
-* Git
-* RStudio (optional, but recommended)
-* Stack Overflow Developer Survey 2026 dataset (The file name is `survey_results_public.csv`)
-
-> [!NOTE]
-> You will need to download the dataset from the link in the Dataset Choice section. You will then need to create a folder named data/ in the root of this project and place the dataset in that folder. The file path should look like this: `data/survey_results_public.csv`.
-
-### Packages
-This project uses an `renv` to manage packages to keep them consistent across different machines. When you open R, the environment will check to make sure that you have `renv` installed. If `renv` is not installed, the activation script will install it for you. It will even ask you if you would like to install the packages that are needed for this project if they are not already installed. In the event that it does not prompt you to install the packages, please run the following command in the R console.
-```R
-renv::restore()
-```
-
 ## Repository Structure
 
 ```text
-.
-├── main.R                  # Entry point for data prep and model fitting
+├── main.R                  # Entry point for the project
 ├── dataprep.R              # Cleans the survey data and recodes AISelect
 ├── predictive.R            # Splits the data, runs the models, and compares ROC curves
 ├── lasso-ridge.R           # Fits standard, lasso, and ridge logistic regression
@@ -55,7 +38,28 @@ renv::restore()
 └── LICENSE
 ```
 
+## Before You Begin
+Before you can run this project, you will need the following:
+* R version 4.3.1 or later
+* Git
+* RStudio (optional, but recommended)
+* Stack Overflow Developer Survey 2026 dataset (The file name is `survey_results_public.csv`)
 
+> [!NOTE]
+> You will need to download the dataset from the link in the Dataset Choice section. You will then need to create a folder named data/ in the root of this project and place the dataset in that folder. The file path should look like this: `data/survey_results_public.csv`.
+
+### Packages
+This project uses an `renv` to manage packages to keep them consistent across different machines. When you open R, the environment will check to make sure that you have `renv` installed. If `renv` is not installed, the activation script will install it for you. It will even ask you if you would like to install the packages that are needed for this project if they are not already installed. In the event that it does not prompt you to install the packages, please run the following command in the R console.
+```R
+renv::restore()
+```
+
+## How to Run
+It's actually very easy to do this. All you need to do is run the `main.R` script. This script will call all of the other scripts in the correct order. You can run this script in RStudio or in the R console. Or if you are using a terminal, you can run the following command:
+```bash
+Rscript main.R
+```
+See? Easy peasy.
 
 
 
