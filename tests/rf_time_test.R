@@ -4,8 +4,6 @@
 # Copyright (c) 2026 Louie Bloomberg
 # SPDX-License-Identifier: GPL-3.0-only
 
-library(randomForest)
-
 # Most of this file was written by Codex to show the difference between 
 # using the randomForests package and using the ranger package for 
 # creating random forests. I wrote the comments/documentation and
@@ -36,7 +34,7 @@ set.seed(20020916)
 
 
 rf_time <- system.time({
-  rf_fit <- randomForest(
+  rf_fit <- randomForest::randomForest(
     AISelect ~ ., 
     data = train.df,
     ntree = trees, 
