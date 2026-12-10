@@ -97,3 +97,11 @@ ridge_data <- data.frame(
   Sensitivity = ridge_rocCurve$sensitivities,
   AUC = as.numeric(ridge_rocCurve$auc)
 )
+
+plot(lasso_rocCurve, print.thres=TRUE, print.auc=TRUE,
+     main = "ROC Curve of Lasso Penalized Regression Model")
+# Looking at the Lasso ROC Curve, we achieved a sensitivity of 
+# 0.682 and a specificity of 0.834. This means that we would predict
+
+plot(ridge_rocCurve, print.thres=TRUE, print.auc=TRUE,
+     main = "ROC Curve of Ridge Penalized Regression Model")
