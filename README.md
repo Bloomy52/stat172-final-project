@@ -75,6 +75,9 @@ Seriously. I am not going to let you cheat. Just like the important variables, y
 ## AI Usage
 AI was used for helping with understanding the dataset and for helping with certain visualizations. Any code for said help was noted with an `Assisted-by: ` trailer in the git commit message. 
 
+## Contributing
+We are thrilled that you considered contributing to this project! Unfortunately, this project is not open to contributions at this time.
+
 ## License
 This R project is licensed under the GNU General Public License v3.0 Only. See the [LICENSE](LICENSE) file for more details.
 

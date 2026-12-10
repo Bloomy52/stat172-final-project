@@ -1,3 +1,8 @@
+## Contributing
+We are thrilled that you considered contributing to this project! Unfortunately, this project is not open to contributions at this time.
+
+***
+
 I guess you found that qrand.c file and it led you here. So I guess it is my due dilligence to explain that file. So there is a fun little easter egg that relates to a game that I played a lot. We have come to know it as Animal Crossing. Pay attention to the random seed values and you might understand one of the references. The second referemce will make sense after running this file. 
 
 Anyways, here is how you run the code.\
@@ -22,23 +27,22 @@ devcheck linux
 devcheck win32
 ```
 
-To compile the code for macOS and Linux, open a terminal in this directory and then run the following command:
+To compile the code for **macOS and Linux**, open a terminal in this directory and then run the following command:
 ```bash
 cc qrand.c -o qrand
 ```
 This will create an executable file called `qrand`. You can then run the executable by typing
 ```bash
-./qrand
+./qrand 20020916
 ```
 
-For Windows, compile the code using this command from the developer command prompt and `cd` to your directory where the qrand.c file is located:
+For **Windows**, compile the code using this command from the Developer Command Prompt and `cd` to your directory where the qrand.c file is located:
 ```bat
 cl qrand.c
 ```
-
 and then run the executable by typing
 ```bat
-qrand.exe
+qrand.exe 20020916
 ```
 
 About those special values. At one point in the codebase, you will see a seed which uses the following value: $20020916$. This is a reference to the date that Animal Crossing was released in North America. The other reference is a bit more subtle, but it is related to the random number generation in the game. If you run the code using that seed, you will see what I mean.
@@ -53,14 +57,11 @@ Anyways, I hoped you enjoyed this little easter egg.
 
 Oh, and I almost forgot to mention the Key Findings for this whole project.
 
-1. Of the 17,464 survey respondents who answered the AI-use question,
-   83.4% reported using AI tools or agents at work.
+1. As AI gets more widespread, we see it being used in our daily lives.
 
-2. Lasso had the highest test AUC in the saved run (0.833), with ridge
-   close behind (0.830). The decision tree finished last (0.620).
+2. We found that developers who are employed use AI more than students do.
 
-3. Respondents who said leadership activity or organizational changes
-   made their work easier had about one-fifth the estimated odds of
-   reporting AI use compared with those who cited access to the right
-   tools or platforms, holding the other model predictors fixed
-   (adjusted odds ratio 0.20, approximate 95% CI 0.13–0.33).
+3. We also saw that when you look at whether developers used AI at work based on their coding experience, we saw that as a developer had more experience, their usage of AI did decline, even if it wasn’t by much. 
+
+4. Our best model, the Lasso Penalized Regression model, was able to predict whether a developer was a non-AI user over 83% of the time
+
