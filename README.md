@@ -1,5 +1,5 @@
 # STAT 172 Final Project
-This is my final project for STAT 172. 
+Do you use AI at work? IDK, but we're here to find out!
 
 ## My Research Question:
 Can a developer be classified as someone who uses AI in the workplace based on their responses to the 2026 Stack Overflow Developer Survey?
