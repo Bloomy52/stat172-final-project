@@ -120,6 +120,38 @@ oddsRatioPlot <- function(model, variable, title = NULL,
     theme
 }
 
+proportionPlot <- function(df, variable, title = NULL, xLab = NULL,
+                           theme = theme_minimal()) {
+  df |>
+    group_by({{ variable }}) |>
+    summarize(Proportion = mean(AISelect == "Yes"), count = n()) |>
+    ggplot(aes(x = {{ variable }}, y = Proportion)) +
+    geom_point(aes(size = count), color = "steelblue", alpha = 0.7) +
+    scale_y_continuous(labels = scales::label_percent()) +
+    labs(title = title, x = xLab, y = "Percentage Using AI",
+         size = "Respondents") +
+    theme
+}
+
+# Our wonderful Coding Experience Chart. Codex was used to help make this
+plot_coding_experience <- function(model, years = 0:40, title = title,
+                                   theme = theme_minimal()) {
+  respondents <- model.frame(model)
+  
+  predicted <- sapply(years, function(year) {
+    mean(predict(model, transform(respondents, YearsCode = year),
+                 type = "response"))
+  })
+  
+  ggplot(data.frame(years, predicted), aes(years, predicted)) +
+    geom_line(color = "steelblue", linewidth = 1) +
+    scale_y_continuous(labels = scales::label_percent()) +
+    labs(title = title,
+         x = "Years of coding experience",
+         y = "Predicted probability of AI use at work") +
+    theme
+}
+
 
 # Plot the combined ROC curves and compare them with their AUC values
 # This visualization requires 5 models to be used. 
