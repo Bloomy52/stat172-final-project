@@ -6,16 +6,33 @@
 
 # Now let's make the Variable Importance Plot to help interpret
 # the random forest.
-# Because we used ranger instead of randomForest, we need to replicate
-# what the varImpPlot command does. You can find that code in the 
-# ranger_imp_plot.R file. 
-source("ranger_imp_plot.R", local = TRUE)
+vi <- as.data.frame(ranger::importance(final_forest))
 
-vi <- as.data.frame(rangerImpPlot(final_forest))
+labels <- c(
+  JobEase = "What made work easier",
+  ICorPM = "Individual contributor or manager",
+  Employment = "Employment status",
+  CommPlatHaveWorkedWith_Stack.Exchange = "Stack Exchange use",
+  SOAccount = "Has a Stack Overflow account",
+  TechBudget = "Change in department budget",
+  YearsCode = "Years of coding experience",
+  CommPlatHaveWorkedWith_Stack.Overflow = "Stack Overflow use",
+  Industry = "Industry",
+  Age = "Age",
+  SOYears = "Years using Stack Overflow",
+  CommPlatHaveWorkedWith_LinkedIn = "LinkedIn use"
+)
 
-# This is kind of a boring plot. Let's make one that looks nice.
-varImpBar(vi, title = "Variable Importance Plot via Permutation Importance",
-          theme = theme_538())
+# Codex helped me with this code.
+vi_plot <- vi
+matched <- rownames(vi_plot) %in% names(labels)
+rownames(vi_plot)[matched] <- unname(labels[rownames(vi_plot)[matched]])
+
+varImpBar(
+  vi_plot,
+  title = "Which Variables Mattered Most to the Random Forest?",
+  theme = theme_538()
+)
 
 # Looking at the Variable Importance Plot from the Random Forest,
 # we see the 12 most important variables. From this, we will 
