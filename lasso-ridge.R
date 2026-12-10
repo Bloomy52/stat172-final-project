@@ -65,15 +65,15 @@ test.df.preds <- test_glm.df |>
 
 mle_rocCurve <- roc(response = as.factor(test.df.preds$ai_bin),
                     predictor = test.df.preds$mle_pred,
-                    levels = c("0", "1"))
+                    levels = c("1", "0"))
 
 lasso_rocCurve <- roc(response = as.factor(test.df.preds$ai_bin),
                       predictor = test.df.preds$lasso_pred,
-                      levels = c("0", "1"))
+                      levels = c("1", "0"))
 
 ridge_rocCurve <- roc(response = as.factor(test.df.preds$ai_bin),
                       predictor = test.df.preds$ridge_pred,
-                      levels = c("0", "1"))
+                      levels = c("1", "0"))
 
 
 #make data frame of MLE ROC info
