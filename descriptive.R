@@ -68,7 +68,11 @@ oddsRatioPlot(m7, "JobEase",
 # of someone using AI when they selected leadership activity or organizational
 # change they were five times less likely to use AI in their workplace than
 # those who said that having access to the right tools or platforms made their
-# job easier over the past six months.
+# job easier over the past six months, holding all other factors constant.
+# Looking at the 95% Confidence Interval we see that the odds of someone who 
+# answered that leadership activity or organizational changes made their job 
+# easier over the past six months were between 2.992 times and 7.901 times less
+# likely to use AI at work.
 
 oddsRatioPlot(m7, "ICorPM",
               title = "Odds Ratio and 95% Confidence Interval for 
@@ -78,14 +82,42 @@ Individual Contributors or People Managers")
 # people managers and individual contributors, we see that if you are a
 # people manager, you are about 1.31 times more likely to use AI at work than
 # someone who is both a people manager and individual contributor.
+# Taking a look at the confidence interval, I am 95% Confident that the odds
+# of only a people manager using AI at work is between 0.866 times and 2.033 
+# times more likely to use AI at work than someone who is both a 
+# people manager and individual contributor.
 # Interestingly, those who are individual contributors are 1.61 times
 # less likely to use AI at work compared to those who are both an
-# individual contributor and a people manager.
+# individual contributor and a people manager. And we are 95% confident that
+# the odds of someone who is only an individual contributor that 
+# uses AI at work is somewhere between 1.364 and 1.89 times less likely to 
+# use AI ar work than someone who is both a people manager and an
+# individual contributor.
 
 oddsRatioPlot(m7, "Employment",
-              title = "Odds Ratio and 95% Confidence Interval for Employment")
+        title = "Odds Ratio and 95% Confidence Interval for Employment Status",
+        theme = theme_538())
+
 
 # Looking at the employment variable, we see that compared to developers who
 # are employed, the odds of a student using AI in their work is about 1.47
-# times less likely to use AI than someone who is employed. 
+# times less likely to use AI than someone who is employed. I am 95%
+# confident that a student is between 1.148 and 1.873 times less likely to use
+# AI at school than someone who is employed.
+
+# Let's look at a numerical variable: YearsCode.
+plot_coding_experience(m7, 
+                       title = "Predicted AI Use at Work by Coding Experience",
+                       theme = theme_538())
+
+odds.df["YearsCode",]
+# Looking at our output, we see that we have an Odds Ratio of about 0.982,
+# with a 95% confidence interval from about 0.978 to 0.986. 
+# This means that for every additional year that a developer has been
+# programming, their odds of using AI at work change by a factor of 0.982.
+# We are 95% confident that the odds of someone using AI at work changes
+# by a factor of 0.978 and 0.986 for every increase in the number of years
+# a developer has programmed.
+
+
 
