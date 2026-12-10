@@ -2,7 +2,7 @@
 Do you use AI at work? IDK, but we're here to find out!
 
 ## My Research Question:
-Can a developer be classified as someone who uses AI in the workplace based on their responses to the 2026 Stack Overflow Developer Survey?
+Can we identify developers who don’t currently use AI at work so we can invite them to use an AI coding tool?
 
 ## Dataset Choice
 For this project, I chose to analyze the 2026 Stack Overflow Developer Survey dataset. You can find the original dataset archive [here](https://github.com/StackExchange/Survey/tree/main/packages/archive/2026). I will specifically be focusing on whether the developer said that they use AI in their work or not.
@@ -23,7 +23,6 @@ And now we have this wonderful mess of a repo :). Why does it look like this? Be
 ├── lasso-ridge.R           # Fits standard, lasso, and ridge logistic regression
 ├── tree.R                  # Fits and evaluates the decision tree
 ├── forest.R                # Tunes and evaluates the ranger random forest
-├── findings.R              # Findings (duh)
 ├── ranger_imp_plot.R       # Helper for random forest variable importance
 ├── varImpGLM.R             # Creates importance plot and models based on importance
 ├── descriptive.R           # Interprets the GLM and creates descriptive plots
@@ -62,13 +61,16 @@ Rscript main.R
 ```
 See? Easy peasy.
 
+### Visualizations
+Sometimes R doesn't always like to run the visualizations in a script. If you run into this issue, you can look at the visualizations in the `figures/` folder. Or you can do it the fun way by calling the functions themselves from the code files. 
+
 ## Important Variables
 Did you think I would just tell you the most important variables? Well, I won't. You will have to work for it. You can them somewhere in the codebase. Come back here and tell me when you found them. 
 
 Go on. I'm waiting. 
 
 ## Key Findings
-Seriously. You need to find the important variables first. Otherwise it won't make sense.
+Seriously. I am not going to let you cheat. Just like the important variables, you will need to find them yourself. It's too much work to just list them here.
 
 ## AI Usage
 AI was used for helping with understanding the dataset and for helping with certain visualizations. Any code for said help was noted with an `Assisted-by: ` trailer in the git commit message. 
@@ -84,3 +86,5 @@ The data used in this project was published by Stack Overflow under the [Open Da
 The survey data used in this project is subject to its original licensing terms, independently of the licensed used for this project's source code. 
 
 Psst. Did you ever find a few random easter eggs in the codebase? I hid some in there. Only some of you will understand what they mean. Hmm. Maybe that random C file actually means something. So if you want to take a look at it, find the random C file in the codebase. There are instructions in the C file for how to run the code.
+
+Or if you want to cheat and find the most important variables, just look in the `figures/` folder to find the variable importance plot.
