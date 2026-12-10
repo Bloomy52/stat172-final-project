@@ -149,6 +149,14 @@ multi_select_cols <- c(
 
 survey_clean <- survey
 
+# Shorten the label for respondents who are Independent contractors,
+# freelancers, or self-employed to allow it to show up on graphs
+# easier.
+survey_clean$Employment <- fct_recode(
+  survey_clean$Employment,
+  "Self-employed" = "Independent contractor, freelancer, or self-employed"
+)
+
 
 for (column in multi_select_cols) {
   
