@@ -27,9 +27,9 @@ rpart.plot(stree2)
 # but I don't care about it.
 
 # Let's do the ROC AUC stuff
-pi_hat_t <- predict(stree2, test.df, type="prob")[,"Yes"]
+pi_hat_t <- predict(stree2, test.df, type="prob")[,"No"]
 rocCurveTree <- roc(response = test.df$AISelect, predictor = pi_hat_t,
-                levels = c("No", "Yes"))
+                levels = c("Yes", "No"))
 
 plot(rocCurveTree, print.thres = TRUE, print.auc = TRUE, 
      main = "ROC Curve of Random Tree Model")

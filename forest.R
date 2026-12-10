@@ -80,16 +80,16 @@ final_forest
 # Create the ROC Curve and AUC pi
 # ROC curve
 # assuming positive event is "Yes"
-pi_hat_rf <- predict(final_forest, data = test.df)$predictions[, "Yes"]
+pi_hat_rf <- predict(final_forest, data = test.df)$predictions[, "No"]
 #pi_hat consists of all probability of Yes for the test data frame
 rocCurveForest <- roc(response = test.df$AISelect, #first give it the truth
                 predictor = pi_hat_rf, #give it predicted probs of POS. EVENT
-                levels = c("No", "Yes"))
+                levels = c("Yes", "No"))
 
 plot(rocCurveForest, print.thres=TRUE, print.auc=TRUE,
      main = "ROC Curve of Random Forest Model")
-# So if we set pi* to be 0.829, we can achieve a specificity of 0.798,
-# and a sensitivity of 0.688. 
+# So if we set pi* to be 0.171, we can achieve a specificity of 0.688,
+# and a sensitivity of 0.798 
 # That is, we will predict a user to not use AI 79.8% of the time when they
 # do not use AI. Also, we will predict a user to use AI 68.8% of the time
 # when they actually use AI.
@@ -109,7 +109,7 @@ forest_data <- data.frame(
 pi_star <- coords(rocCurveForest, "best", ret = "threshold")$threshold[1]
 pi_star
 #going to use that pi_star cutoff to create the predictions
-test.df$forest_pred <- as.factor(ifelse(pi_hat_rf >= pi_star, "Yes", "No"))
+test.df$forest_pred <- as.factor(ifelse(pi_hat_rf >= pi_star, "No", "Yes"))
 
 # We are going to make a variable importance plot in the 
 # varImpGLM.R file.
